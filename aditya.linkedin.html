@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aditya Mutha , LinkedIn Rebuild Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0B0F1A;
+  --ink2: #1E2535;
+  --blue: #1A4FD6;
+  --blue-mid: #2563EB;
+  --blue-light: #3B82F6;
+  --blue-pale: #EFF6FF;
+  --blue-pale2: #DBEAFE;
+  --slate: #64748B;
+  --slate-light: #94A3B8;
+  --rule: #E2E8F0;
+  --bg: #F8FAFD;
+  --white: #FFFFFF;
+  --red-bg: #FEF2F2;
+  --red: #991B1B;
+  --red-mid: #DC2626;
+  --green-bg: #F0FDF4;
+  --green: #166534;
+  --green-mid: #16A34A;
+  --amber-bg: #FFFBEB;
+  --amber: #92400E;
+  --amber-mid: #D97706;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.65; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 40px 100px; }
+
+.cover {
+  background: var(--ink);
+  color: white;
+  padding: 72px 64px 56px;
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(37,99,235,0.22) 0%, transparent 65%),
+              radial-gradient(ellipse at 15% 80%, rgba(26,79,214,0.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+.cover-inner { position: relative; z-index: 1; }
+.cover-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; color: var(--blue-light); text-transform: uppercase; margin-bottom: 18px; }
+.cover-name { font-family: var(--serif); font-size: 52px; line-height: 1.06; color: white; margin-bottom: 16px; }
+.cover-positioning { font-size: 16px; color: rgba(255,255,255,0.58); font-weight: 300; line-height: 1.7; margin-bottom: 40px; max-width: 580px; }
+.cover-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 52px; }
+.chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.82); padding: 5px 16px; border-radius: 100px; font-size: 11.5px; font-weight: 500; }
+.chip.primary { background: var(--blue-mid); border-color: var(--blue-mid); color: white; }
+.cover-meta { font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.04em; }
+
+.section { padding: 64px 0 0; }
+.section-num { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--blue-mid); text-transform: uppercase; margin-bottom: 6px; }
+.section-title { font-family: var(--serif); font-size: 32px; color: var(--ink); margin-bottom: 8px; }
+.rule { height: 1px; background: var(--rule); margin: 20px 0 28px; }
+
+.card { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 26px; margin-bottom: 16px; }
+.card-accent { border-left: 3px solid var(--blue-mid); }
+.card-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.card-sub { font-size: 12px; color: var(--slate); margin-bottom: 12px; }
+.card-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+.copy-block { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); border-radius: 0 6px 6px 0; padding: 18px 22px; font-size: 13px; line-height: 1.75; white-space: pre-wrap; margin-bottom: 12px; color: var(--ink2); }
+.copy-label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+
+.callout { border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; font-size: 13px; line-height: 1.65; }
+.callout.green { background: var(--green-bg); border-left: 3px solid var(--green-mid); color: var(--green); }
+.callout.amber { background: var(--amber-bg); border-left: 3px solid var(--amber-mid); color: var(--amber); }
+.callout.red { background: var(--red-bg); border-left: 3px solid var(--red-mid); color: var(--red); }
+.callout.blue { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); color: var(--ink2); }
+
+.score-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.score-label { font-size: 13px; color: var(--ink2); flex: 1; }
+.score-bar-wrap { width: 100px; height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
+.score-bar { height: 100%; border-radius: 3px; }
+.score-bad { background: var(--red-mid); }
+.score-mid { background: var(--amber-mid); }
+.score-ok { background: var(--blue-mid); }
+.score-val { font-size: 13px; font-weight: 600; width: 34px; text-align: right; }
+
+.skill-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.skill-pill { padding: 5px 14px; border-radius: 100px; font-size: 12px; font-weight: 500; }
+.skill-pill.top { background: var(--blue-mid); color: white; font-size: 13px; padding: 7px 18px; }
+.skill-pill.regular { background: var(--blue-pale2); color: var(--blue); border: 1px solid var(--blue-pale); }
+.skill-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--slate); margin: 16px 0 10px; }
+
+.post-carousel { position: relative; }
+.post-slide { display: none; }
+.post-slide.active { display: block; }
+.post-card { background: white; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+.post-header { background: var(--bg); padding: 14px 20px; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; }
+.post-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--blue-mid); color: white; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.post-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.post-tagline { font-size: 11.5px; color: var(--slate); margin-top: 1px; }
+.post-day-pill { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-mid); background: var(--blue-pale2); border-radius: 100px; padding: 4px 12px; margin-left: auto; white-space: nowrap; }
+.post-body { padding: 20px 22px; font-size: 13px; line-height: 1.85; color: var(--ink2); white-space: pre-wrap; }
+.post-footer { padding: 12px 20px; border-top: 1px solid var(--rule); display: flex; justify-content: flex-end; background: var(--bg); }
+.copy-btn { font-size: 11.5px; font-weight: 600; color: var(--blue-mid); background: white; border: 1px solid var(--blue-pale); border-radius: 6px; padding: 6px 14px; cursor: pointer; letter-spacing: 0.02em; transition: background 0.15s; }
+.copy-btn:hover { background: var(--blue-pale2); }
+.copy-btn.copied { color: var(--green); border-color: var(--green-mid); background: var(--green-bg); }
+.post-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.post-nav-btn { font-size: 12px; font-weight: 600; color: var(--blue-mid); background: white; border: 1px solid var(--rule); border-radius: 6px; padding: 7px 18px; cursor: pointer; transition: background 0.15s; }
+.post-nav-btn:hover { background: var(--blue-pale); }
+.post-nav-btn:disabled { color: var(--slate-light); border-color: var(--rule); cursor: not-allowed; background: white; }
+.post-dots { display: flex; gap: 6px; align-items: center; }
+.post-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rule); transition: background 0.2s; }
+.post-dot.active { background: var(--blue-mid); }
+
+.company-card { background: white; border: 1px solid var(--rule); border-radius: 8px; padding: 20px 24px; margin-bottom: 14px; }
+.company-name { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.company-type { font-size: 12px; color: var(--slate); margin-bottom: 12px; }
+.company-roles { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.company-role-tag { background: var(--blue-pale2); color: var(--blue); border-radius: 4px; padding: 3px 10px; font-size: 11.5px; font-weight: 500; }
+.company-find { font-size: 12px; color: var(--slate); margin-bottom: 8px; }
+
+.checklist-group { margin-bottom: 24px; }
+.checklist-group-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 12px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--ink2); line-height: 1.55; }
+.checklist-item:last-child { border-bottom: none; }
+.check-box { width: 17px; height: 17px; border: 2px solid var(--rule); border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
+
+ul.play-list { padding-left: 20px; margin: 10px 0; }
+ul.play-list li { font-size: 13px; line-height: 1.65; margin-bottom: 6px; color: var(--ink2); }
+.tools-line { font-size: 12px; color: var(--slate); font-style: italic; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule); }
+
+.headline-before { background: var(--red-bg); border: 1px solid #FECACA; border-radius: 8px; padding: 14px 18px; font-size: 13px; color: var(--red); margin-bottom: 6px; }
+.headline-after { background: var(--green-bg); border: 1px solid #BBF7D0; border-radius: 8px; padding: 14px 18px; font-size: 13px; color: var(--green); margin-bottom: 6px; font-weight: 600; }
+
+.struct-note { font-size: 12px; color: var(--slate); margin-bottom: 20px; font-style: italic; }
+.col-header { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+.root-cause { font-size: 14px; color: var(--ink2); font-weight: 500; margin-top: 12px; }
+.lang-card-title { font-family: var(--serif); font-size: 20px; color: var(--ink); margin-bottom: 4px; }
+.lang-card-sub { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 10px; }
+.reco-card { background: white; border: 1px solid var(--rule); border-radius: 8px; padding: 20px 24px; }
+.unlock-para { font-size: 13.5px; color: var(--ink2); line-height: 1.75; margin: 24px 0; padding-top: 20px; border-top: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="container" style="padding-bottom:0;">
+    <div class="cover-inner">
+      <div class="cover-kicker">LinkedIn Rebuild Playbook</div>
+      <div class="cover-name">Aditya Mutha</div>
+      <div class="cover-positioning">Three years working both ends of retail, the shop floor and the systems behind it, tracing broken orders through WMS and OMS at MYER until they were fixed, and now running store operations at Rodd & Gunn as 2IC.</div>
+      <div class="cover-chips">
+        <div class="chip primary">Business Operations</div>
+        <div class="chip primary">Supply Chain Coordination</div>
+        <div class="chip">Melbourne</div>
+        <div class="chip">485 Visa, Full Work Rights</div>
+      </div>
+      <div class="cover-meta">Prepared July 2026 · Confidential · Ark Abroad</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- SECTION 01 -->
+<div class="section">
+  <div class="section-num">Section 01</div>
+  <div class="section-title">Where You Are Right Now</div>
+  <div class="rule"></div>
+
+  <div class="three-col">
+    <div>
+      <div class="col-header">Profile Score</div>
+      <div class="score-row"><div class="score-label">Headline</div><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:30%"></div></div><div class="score-val">3/10</div></div>
+      <div class="score-row"><div class="score-label">About Section</div><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:20%"></div></div><div class="score-val">2/10</div></div>
+      <div class="score-row"><div class="score-label">Skills</div><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:40%"></div></div><div class="score-val">4/10</div></div>
+      <div class="score-row"><div class="score-label">Experience Detail</div><div class="score-bar-wrap"><div class="score-bar score-mid" style="width:50%"></div></div><div class="score-val">5/10</div></div>
+      <div class="score-row"><div class="score-label">Visibility</div><div class="score-bar-wrap"><div class="score-bar score-bad" style="width:10%"></div></div><div class="score-val">1/10</div></div>
+    </div>
+    <div>
+      <div class="col-header">What Is Costing You Interviews</div>
+      <ul class="play-list">
+        <li>About section switches between first and third person</li>
+        <li>Grammar errors throughout the summary</li>
+        <li>Headline does not reflect your target role</li>
+        <li>Rodd & Gunn title undersells your actual 2IC role</li>
+        <li>Skills list missing SAP, WMS, OMS, Inventory</li>
+        <li>No Featured section, no posts, zero visibility</li>
+        <li>MYER end date does not match your resume</li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-header">What Is Working</div>
+      <ul class="play-list">
+        <li>Monash Master's matches your target roles directly</li>
+        <li>Real frontline and backend experience, not just one</li>
+        <li>Multi-industry exposure across retail, logistics, finance</li>
+        <li>Full work rights already secured on 485 visa</li>
+      </ul>
+    </div>
+  </div>
+  <div class="root-cause">Root cause: the profile lists what you did. It never says what problem you're the one who actually solves.</div>
+</div>
+
+<!-- SECTION 02 -->
+<div class="section">
+  <div class="section-num">Section 02</div>
+  <div class="section-title">Profile Foundations</div>
+  <div class="rule"></div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-label">Photo</div>
+      <ul class="play-list">
+        <li>Plain, light background, no clutter</li>
+        <li>Face fills the frame, shoulders visible, business casual</li>
+        <li>Natural light, no flash glare, no sunglasses</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-label">Banner</div>
+      <div style="font-size:13px; color:var(--ink2); line-height:1.65;">Build in Canva at 1584x396px, dark navy background. Text: "Business Operations & Supply Chain, Melbourne" in clean sans serif, left aligned.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">URL</div>
+      <div style="font-size:13px; color:var(--ink2); margin-bottom:6px;">Current: linkedin.com/in/adityamutha-1a5252122</div>
+      <div style="font-size:13px; color:var(--ink2); margin-bottom:6px;">New: linkedin.com/in/adityamutha-operations</div>
+      <div style="font-size:12px; color:var(--slate);">Update under Edit public profile & URL in LinkedIn settings.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Open to Work</div>
+      <div style="font-size:13px; color:var(--ink2); line-height:1.75;">Recruiters Only.<br>Business Operations Coordinator, Business Operations Analyst, Supply Chain Coordinator, Retail Operations Manager, Junior Project Manager, Customer Operations Coordinator.<br>Melbourne, VIC. On-site and Hybrid. Immediately available.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 03 -->
+<div class="section">
+  <div class="section-num">Section 03</div>
+  <div class="section-title">Headline</div>
+  <div class="rule"></div>
+
+  <div class="headline-before">Current: "Customer Operations Coordinator. Supply Chain & Logistics"</div>
+
+  <div class="copy-label">Primary Headline, Paste Into LinkedIn</div>
+  <div class="copy-block">Business Operations Coordinator | Retail & Supply Chain | Master of Global Business, Monash University | WMS, OMS, SAP | Melbourne | Full Work Rights</div>
+  <div class="struct-note">Leads with the target function and the Monash credential, because recruiters scanning for operations roles search on job title and university first.</div>
+
+  <div class="copy-label">Alternate Headline</div>
+  <div class="copy-block">The one who traces the order from the shelf to the warehouse and fixes it | Business Operations & Supply Chain | Melbourne</div>
+  <div class="struct-note">Leads with what makes Aditya different, not a title, because most operations candidates list the same three tools and this doesn't.</div>
+</div>
+
+<!-- SECTION 04 -->
+<div class="section">
+  <div class="section-num">Section 04</div>
+  <div class="section-title">About Section</div>
+  <div class="rule"></div>
+  <div class="copy-label">Paste Into LinkedIn, About</div>
+  <div class="copy-block">An order doesn't fail in one place. It fails somewhere between the shelf, the warehouse, and the system that's supposed to connect them, and most people only ever see their piece of it.
+
+Aditya has spent three years working all three.
+
+At MYER, he moved between the front counter and the backend, using WMS and OMS to trace stock discrepancies and failed online orders back to their source. When something didn't add up, he was the one who chased it through the system, coordinated with warehouses and 3PL partners, and got it resolved.
+
+He's now running store operations at Rodd & Gunn as 2IC, covering inventory, stock replenishment, and the day to day calls that keep a store on target. A Master of Global Business from Monash, majoring in supply chain and logistics, sits underneath all of it.
+
+What I bring:
+
+Three years across retail, customer operations, and supply chain, seeing both the customer side and the system side of the same problem.
+
+Hands on experience with WMS, OMS, and SAP, used daily to trace and resolve stock and fulfilment issues.
+
+A Master of Global Business from Monash University, focused on supply chain and logistics operations.
+
+The instinct to trace a problem to its source and follow it through, rather than pass it on.
+
+Open to Business Operations, Supply Chain, and Project Coordination roles in Melbourne. Full work rights on a 485 visa.
+
+aditya.mutha27@gmail.com | +61 422 297 245</div>
+</div>
+
+<!-- SECTION 05 -->
+<div class="section">
+  <div class="section-num">Section 05</div>
+  <div class="section-title">Experience</div>
+  <div class="rule"></div>
+
+  <div class="card card-accent">
+    <div class="card-title">Store Operations ASM/2IC, Rodd & Gunn</div>
+    <div class="card-sub">Melbourne, VIC · May 2024, Present</div>
+    <div style="font-size:13px; color:var(--ink2); margin-bottom:12px;">Rodd & Gunn is an Australian and New Zealand premium menswear retailer with stores across Melbourne.</div>
+    <ul class="play-list">
+      <li>Manage inventory levels and stock replenishment to maintain product availability against sales targets.</li>
+      <li>Track and deliver store KPIs through proactive engagement, upselling, and daily performance monitoring.</li>
+      <li>Resolve escalated customer issues directly, offering personalised recommendations that improve satisfaction outcomes.</li>
+      <li>Coordinate with the team on merchandising and compliance standards to maintain a premium shopping environment.</li>
+    </ul>
+    <div class="tools-line">WMS, POS systems, Microsoft Excel</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Customer Operations Coordinator, MYER</div>
+    <div class="card-sub">Docklands, VIC · May 2023, April 2024</div>
+    <div style="font-size:13px; color:var(--ink2); margin-bottom:12px;">MYER is one of Australia's largest department store chains, running online and in-store fulfilment through a national network.</div>
+    <ul class="play-list">
+      <li>Used OMS to trace refunds, returns, and failed online orders across multiple MYER stores nationally.</li>
+      <li>Coordinated with 3PL partners, warehouses, and stores to resolve inbound and outbound fulfilment issues.</li>
+      <li>Analysed customer order data to identify scheduling and delivery process improvements.</li>
+      <li>Resolved complex customer claims by coordinating directly between backend operations and store teams.</li>
+    </ul>
+    <div class="tools-line">OMS, WMS, SAP SCM</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Operations Associate, MYER</div>
+    <div class="card-sub">Chadstone, VIC · October 2022, February 2023</div>
+    <div style="font-size:13px; color:var(--ink2); margin-bottom:12px;">This was Aditya's entry point into MYER's operations team at its flagship Chadstone store.</div>
+    <ul class="play-list">
+      <li>Managed inventory rotation and stock accuracy across marketing and retail activities.</li>
+      <li>Investigated system integration options with the operations team to improve process efficiency.</li>
+      <li>Provided frontline customer service, resolving issues alongside warehouse personnel for timely fulfilment.</li>
+    </ul>
+    <div class="tools-line">WMS, POS systems</div>
+  </div>
+</div>
+
+<!-- SECTION 06 -->
+<div class="section">
+  <div class="section-num">Section 06</div>
+  <div class="section-title">Education and Certifications</div>
+  <div class="rule"></div>
+
+  <div class="card">
+    <div class="card-title">Master of Global Business, International Business (Global Studies in Supply Chain and Logistics)</div>
+    <div class="card-sub">Monash Business School, Melbourne · 2021, 2023</div>
+    <div style="font-size:13px; color:var(--ink2);">Covered end to end supply chain operations, procurement, and business process analysis. Built the operations and analytical foundation his target roles require.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Bachelor of Financial Markets, Finance and Financial Management Services</div>
+    <div class="card-sub">University of Mumbai, India · 2015, 2018</div>
+    <div style="font-size:13px; color:var(--ink2);">Covered financial markets and financial management fundamentals. Gives him a numbers grounding that supports operations and reporting work.</div>
+  </div>
+
+  <div class="callout blue">No certifications currently listed. None needed to apply for the target roles in this playbook.</div>
+</div>
+
+<!-- SECTION 07 -->
+<div class="section">
+  <div class="section-num">Section 07</div>
+  <div class="section-title">Skills</div>
+  <div class="rule"></div>
+
+  <div class="skill-pills">
+    <div class="skill-pill top">Inventory Management</div>
+    <div class="skill-pill top">WMS & OMS Systems</div>
+    <div class="skill-pill top">SAP SCM</div>
+    <div class="skill-pill top">Business Process Improvement</div>
+    <div class="skill-pill top">Stakeholder Coordination</div>
+  </div>
+
+  <div class="skill-group-label">Technical</div>
+  <div class="skill-pills">
+    <div class="skill-pill regular">SAP</div>
+    <div class="skill-pill regular">WMS</div>
+    <div class="skill-pill regular">OMS</div>
+    <div class="skill-pill regular">Microsoft Excel</div>
+    <div class="skill-pill regular">CRM Systems</div>
+    <div class="skill-pill regular">POS Systems</div>
+    <div class="skill-pill regular">Data Analysis</div>
+  </div>
+
+  <div class="skill-group-label">Domain</div>
+  <div class="skill-pills">
+    <div class="skill-pill regular">Retail Operations</div>
+    <div class="skill-pill regular">Supply Chain & Logistics</div>
+    <div class="skill-pill regular">Customer Operations</div>
+    <div class="skill-pill regular">Procurement</div>
+    <div class="skill-pill regular">Fulfilment Management</div>
+    <div class="skill-pill regular">3PL Coordination</div>
+  </div>
+
+  <div class="skill-group-label">Methodology</div>
+  <div class="skill-pills">
+    <div class="skill-pill regular">Business Process Analysis</div>
+    <div class="skill-pill regular">Stakeholder Communication</div>
+    <div class="skill-pill regular">Planning & Negotiation</div>
+    <div class="skill-pill regular">Team Leadership</div>
+    <div class="skill-pill regular">Problem Solving</div>
+  </div>
+
+  <div class="skill-group-label">Languages</div>
+  <div class="three-col">
+    <div class="card">
+      <div class="lang-card-title">English</div>
+      <div class="lang-card-sub">Native or Bilingual</div>
+      <div style="font-size:13px; color:var(--ink2);">Primary business language across Australian retail and corporate environments.</div>
+    </div>
+    <div class="card">
+      <div class="lang-card-title">Hindi</div>
+      <div class="lang-card-sub">Native or Bilingual</div>
+      <div style="font-size:13px; color:var(--ink2);">Useful for engaging Melbourne's large South Asian retail and customer base.</div>
+    </div>
+    <div class="card">
+      <div class="lang-card-title">French</div>
+      <div class="lang-card-sub">Limited Working</div>
+      <div style="font-size:13px; color:var(--ink2);">A practical edge in multicultural retail teams and customer-facing roles.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 08 -->
+<div class="section">
+  <div class="section-num">Section 08</div>
+  <div class="section-title">Featured and Content</div>
+  <div class="rule"></div>
+
+  <div class="card-label">Featured Pins</div>
+  <ul class="play-list">
+    <li>Pin 1: The Day 1 LinkedIn post below, once published</li>
+    <li>Pin 2: Master of Global Business, Monash University</li>
+    <li>Pin 3: Entrepreneurship @ Monash, the Personal Language Model project</li>
+  </ul>
+
+  <div class="card-label" style="margin-top:24px;">Content, Three Posts Over Ten Days</div>
+
+  <div class="post-carousel">
+    <div class="post-slides">
+      <div class="post-slide active">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">AM</div>
+            <div>
+              <div class="post-name">Aditya Mutha</div>
+              <div class="post-tagline">Business Operations Coordinator, Melbourne</div>
+            </div>
+            <div class="post-day-pill">Day 1</div>
+          </div>
+          <div class="post-body">Most people think a broken online order is a shipping problem.
+
+It's rarely just that.
+
+At MYER, when an order failed, I'd trace it back through OMS, then WMS, then check if it was a store pick issue, a 3PL handoff, or a system sync that dropped somewhere in between.
+
+Nine times out of ten the fix wasn't in the system. It was in getting the store, the warehouse, and the 3PL to actually talk to each other.
+
+Retail operations gets treated like a support function. It's actually where half the supply chain problems get diagnosed first.
+
+What's the most common operations problem people mistake for something else?</div>
+          <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+        </div>
+      </div>
+      <div class="post-slide">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">AM</div>
+            <div>
+              <div class="post-name">Aditya Mutha</div>
+              <div class="post-tagline">Business Operations Coordinator, Melbourne</div>
+            </div>
+            <div class="post-day-pill">Day 5</div>
+          </div>
+          <div class="post-body">Six months into my first ops role at MYER, I still couldn't explain why our stock counts never matched what the system said.
+
+I spent a week just following one product. Store to warehouse to online listing to customer to return.
+
+Turns out the number was never wrong in one place. It drifted a little at every handoff, and nobody owned the whole chain, just their piece of it.
+
+That week changed how I do this job. I stopped trusting the number on the screen until I'd traced where it came from.
+
+Most operations problems aren't caused by one mistake. They're caused by nobody watching the handoffs.
+
+Where in your process does ownership quietly disappear?</div>
+          <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+        </div>
+      </div>
+      <div class="post-slide">
+        <div class="post-card">
+          <div class="post-header">
+            <div class="post-avatar">AM</div>
+            <div>
+              <div class="post-name">Aditya Mutha</div>
+              <div class="post-tagline">Business Operations Coordinator, Melbourne</div>
+            </div>
+            <div class="post-day-pill">Day 10</div>
+          </div>
+          <div class="post-body">Australian retail moved a huge share of volume online over the past two years, and most backend systems still weren't built for it.
+
+I've watched WMS and OMS platforms designed for in-store stock get stretched to handle online fulfilment, click and collect, and returns, all at once.
+
+The gap isn't technology. It's the people who can actually trace a problem across all three systems and fix it before it reaches the customer.
+
+I've spent three years being that person, on the floor at Rodd & Gunn and in the systems at MYER.
+
+Where do you think the next bottleneck in Australian retail operations is going to show up?</div>
+          <div class="post-footer"><button class="copy-btn">Copy post</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="post-nav">
+      <button class="post-nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>Previous</button>
+      <div class="post-dots">
+        <div class="post-dot active" id="dot-0"></div>
+        <div class="post-dot" id="dot-1"></div>
+        <div class="post-dot" id="dot-2"></div>
+      </div>
+      <button class="post-nav-btn" id="nextBtn" onclick="changeSlide(1)">Next</button>
+    </div>
+  </div>
+
+  <div style="font-size:12px; color:var(--slate); margin-top:20px;">After Day 10: post twice a week. Engage with industry posts daily. That is all.</div>
+</div>
+
+<!-- SECTION 09 -->
+<div class="section">
+  <div class="section-num">Section 09</div>
+  <div class="section-title">Who to Find and What to Say</div>
+  <div class="rule"></div>
+
+  <div class="copy-label">Connection Note Template</div>
+  <div class="copy-block">Hi [Name], I'm finishing my Master of Global Business at Monash and currently run store operations at Rodd & Gunn. I'd love to connect and learn how your team approaches operations at [Company].</div>
+
+  <div class="copy-label" style="margin-top:20px;">LinkedIn Search String</div>
+  <div class="copy-block">"Operations Manager" OR "Supply Chain Manager" AND "Melbourne" -recruiter</div>
+
+  <div class="card-label" style="margin-top:28px;">Companies to Target</div>
+
+  <div class="company-card">
+    <div class="company-name">Coles Group</div>
+    <div class="company-type">Retail, FMCG</div>
+    <div class="company-roles"><div class="company-role-tag">Operations Coordinator</div><div class="company-role-tag">Supply Chain Analyst</div></div>
+    <div class="company-find">Find: Operations Manager, Supply Chain Team Lead</div>
+  </div>
+  <div class="company-card">
+    <div class="company-name">Woolworths Group</div>
+    <div class="company-type">Retail, FMCG</div>
+    <div class="company-roles"><div class="company-role-tag">Business Operations Analyst</div><div class="company-role-tag">Fulfilment Coordinator</div></div>
+    <div class="company-find">Find: Operations Manager</div>
+  </div>
+  <div class="company-card">
+    <div class="company-name">Kmart Australia</div>
+    <div class="company-type">Retail</div>
+    <div class="company-roles"><div class="company-role-tag">Store Operations Coordinator</div><div class="company-role-tag">Inventory Analyst</div></div>
+    <div class="company-find">Find: Regional Operations Manager</div>
+  </div>
+  <div class="company-card">
+    <div class="company-name">Toll Group</div>
+    <div class="company-type">Logistics, Supply Chain</div>
+    <div class="company-roles"><div class="company-role-tag">Supply Chain Coordinator</div><div class="company-role-tag">Operations Analyst</div></div>
+    <div class="company-find">Find: Operations Team Lead</div>
+  </div>
+  <div class="company-card">
+    <div class="company-name">Officeworks</div>
+    <div class="company-type">Retail</div>
+    <div class="company-roles"><div class="company-role-tag">Business Operations Coordinator</div></div>
+    <div class="company-find">Find: Operations Manager</div>
+  </div>
+  <div class="company-card">
+    <div class="company-name">Linfox</div>
+    <div class="company-type">Logistics</div>
+    <div class="company-roles"><div class="company-role-tag">Supply Chain Coordinator</div><div class="company-role-tag">Warehouse Operations Analyst</div></div>
+    <div class="company-find">Find: Operations Manager</div>
+  </div>
+  <div class="company-card">
+    <div class="company-name">David Jones</div>
+    <div class="company-type">Retail</div>
+    <div class="company-roles"><div class="company-role-tag">Retail Operations Coordinator</div></div>
+    <div class="company-find">Find: Store Operations Manager</div>
+  </div>
+  <div class="company-card">
+    <div class="company-name">JB Hi-Fi</div>
+    <div class="company-type">Retail</div>
+    <div class="company-roles"><div class="company-role-tag">Operations Coordinator</div><div class="company-role-tag">Inventory Analyst</div></div>
+    <div class="company-find">Find: Regional Operations Manager</div>
+  </div>
+</div>
+
+<!-- SECTION 10 -->
+<div class="section">
+  <div class="section-num">Section 10</div>
+  <div class="section-title">In Order. Don't Jump Ahead.</div>
+  <div class="rule"></div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1, Foundations</div>
+    <div class="checklist-item"><div class="check-box"></div>Update profile photo</div>
+    <div class="checklist-item"><div class="check-box"></div>Update banner</div>
+    <div class="checklist-item"><div class="check-box"></div>Update custom URL</div>
+    <div class="checklist-item"><div class="check-box"></div>Turn on Open to Work, recruiters only</div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1 to 2, Copy</div>
+    <div class="checklist-item"><div class="check-box"></div>Paste new headline</div>
+    <div class="checklist-item"><div class="check-box"></div>Paste new About section</div>
+    <div class="checklist-item"><div class="check-box"></div>Update Rodd & Gunn title to Store Operations ASM/2IC</div>
+    <div class="checklist-item"><div class="check-box"></div>Correct MYER Customer Operations Coordinator end date to April 2024</div>
+    <div class="checklist-item"><div class="check-box"></div>Update skills list with the pills above</div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1, Content</div>
+    <div class="checklist-item"><div class="check-box"></div>Pin Master of Global Business to Featured</div>
+    <div class="checklist-item"><div class="check-box"></div>Pin the Entrepreneurship @ Monash project to Featured</div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 3, Outreach</div>
+    <div class="checklist-item"><div class="check-box"></div>Send 5 connection requests using the template</div>
+    <div class="checklist-item"><div class="check-box"></div>Run the LinkedIn search string against target companies</div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 5 and Day 10</div>
+    <div class="checklist-item"><div class="check-box"></div>Publish the Day 5 post</div>
+    <div class="checklist-item"><div class="check-box"></div>Publish the Day 10 post</div>
+    <div class="checklist-item"><div class="check-box"></div>Pin the Day 1 post to Featured once published</div>
+  </div>
+
+  <div class="unlock-para">Completing this unlocks a profile that actually matches what Aditya already does day to day, not a generic retail bio. In a Melbourne operations market that's tightening on 485 visa timelines, a specific profile gets found in searches a vague one never will. This won't produce interviews on its own. It gives recruiters searching for these exact skills a reason to stop scrolling.</div>
+
+  <div class="card-label">Recommendations to Request</div>
+  <div class="two-col">
+    <div class="reco-card">
+      <div class="card-title">Priority 1</div>
+      <div class="card-sub">Ask your manager at MYER</div>
+      <div style="font-size:13px; color:var(--ink2); line-height:1.65;">"Hi [Manager name], I'm updating my LinkedIn profile ahead of some operations roles I'm applying for. Would you be able to write a short recommendation covering the fulfilment and stock work I did on your team? Happy to draft a starting point if that's easier."</div>
+    </div>
+    <div class="reco-card">
+      <div class="card-title">Priority 2</div>
+      <div class="card-sub">Ask your manager at Rodd & Gunn</div>
+      <div style="font-size:13px; color:var(--ink2); line-height:1.65;">"Hi [Manager name], I'm putting together my LinkedIn profile for some upcoming applications. Would you mind writing a quick recommendation about the store operations work I've been doing as 2IC? I can send over a few points to make it quick."</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.post-slide');
+const dots = document.querySelectorAll('.post-dot');
+const total = slides.length;
+
+function changeSlide(dir) {
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = Math.max(0, Math.min(total - 1, current + dir));
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === total - 1;
+}
+
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const body = btn.closest('.post-card').querySelector('.post-body');
+    navigator.clipboard.writeText(body.innerText).then(() => {
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy post'; btn.classList.remove('copied'); }, 2000);
+    });
+  });
+});
+</script>
+</body>
+</html>
